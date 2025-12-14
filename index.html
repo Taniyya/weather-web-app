@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="icon-btn-placeholder"></div>
+                <h1 class="header-title">Home</h1>
+                <div class="icon-btn-placeholder"></div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="search-container home-search">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="homeSearchInput" placeholder="Search city..." class="search-input">
+                <button class="search-btn-inline" id="homeSearchBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Current Weather -->
+            <div class="current-weather">
+                <div class="current-weather-main">
+                    <div class="temp-day">
+                        <span id="currentTemp" class="temp-large">23°</span>
+                        <span id="currentDay" class="day-text">Monday</span>
+                    </div>
+                    <div class="weather-icon-large">
+                        <img id="currentWeatherIcon" src="" alt="Weather" class="weather-icon-img">
+                    </div>
+                </div>
+                <div class="location-text">
+                    <span id="currentCity">New York, USA</span>
+                </div>
+            </div>
+
+            <!-- City Forecast -->
+            <section class="forecast-section">
+                <div class="section-header">
+                    <h2 class="section-title">City Forecast</h2>
+                    <button class="see-more-btn" id="cityForecastBtn">See More</button>
+                </div>
+                <div class="city-forecast-list" id="cityForecastList">
+                    <!-- Cities will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Week Forecast -->
+            <section class="forecast-section">
+                <div class="section-header">
+                    <h2 class="section-title">Week Forecast</h2>
+                    <button class="see-more-btn" id="weekForecastBtn">See More</button>
+                </div>
+                <div class="week-forecast-list" id="weekForecastList">
+                    <!-- Days will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-screen="home" title="Home">
+                    <div class="nav-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-item" data-screen="search" title="Search">
+                    <div class="nav-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <span class="nav-label">Search</span>
+                </button>
+                <button class="nav-item" data-screen="calendar" title="Calendar">
+                    <div class="nav-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-label">Calendar</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Details Screen -->
+    <div id="detailsScreen" class="screen">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="header">
+                <button class="icon-btn" id="backBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h1 class="header-title">Choose a city</h1>
+                <div class="icon-btn-placeholder"></div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="citySearchInput" placeholder="Search city" class="search-input">
+            </div>
+
+            <!-- Your City Details -->
+            <section class="city-details-section">
+                <h2 class="section-title">Your city</h2>
+                <div class="city-details-grid">
+                    <div class="detail-card">
+                        <div class="detail-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <p class="detail-label">Precipitation</p>
+                            <p id="precipitation" class="detail-value">34%</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <p class="detail-label">Wind</p>
+                            <p id="windDetail" class="detail-value">2 km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <p class="detail-label">Humidity</p>
+                            <p id="humidityDetail" class="detail-value">74%</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+                                <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+                                <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <p class="detail-label">Pressure</p>
+                            <p id="pressureDetail" class="detail-value">840hPa</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather Statistics Graph -->
+            <section class="graph-section">
+                <h2 class="section-title">Weather Statistics</h2>
+                <div class="graph-container">
+                    <canvas id="weatherGraph" width="400" height="200"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Calendar Screen -->
+    <div id="calendarScreen" class="screen">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="header">
+                <button class="icon-btn" id="calendarBackBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h1 class="header-title">10-Day Forecast</h1>
+                <div class="icon-btn-placeholder"></div>
+            </header>
+
+            <!-- Calendar Container -->
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="calendar-month-year" id="calendarMonthYear"></div>
+                    <div class="calendar-location" id="calendarLocation">Loading...</div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar days will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
